@@ -29,6 +29,22 @@ string encodeBulkString(const string& s) {
     return "$" + to_string(s.size()) + "\r\n" + s + "\r\n";
 }
 
+string ebnull(){
+    return "$-1\r\n";
+}
+
+string es(const string &s){
+    return "+" + s + "\r\n";
+}
+
+string ee(const string& s){
+    return "-" + s + "\r\n";
+}
+
+string ei(int n){
+    return ":" + to_string(n) + "\r\n";
+}
+
 string handleCommand(const vector<string>& args) {
     string cmd = toUpper(args[0]);
     int n = args.size();
@@ -46,8 +62,15 @@ string handleCommand(const vector<string>& args) {
             return encodeBulkString(args[1]);
         }
     }
+    if(cmd == "COMMAND"){
+        if(n > 1){
+            if(toUpper(args[1]) == "DOCS"){
+                return es("OK");
+            }
+        }
+    }
 
-    return "-ERR unknown command\r\n";
+    return ee("ERR unknown command '" + args[0] + "'");
 }
 
 int main() {
