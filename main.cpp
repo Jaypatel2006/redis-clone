@@ -41,6 +41,11 @@ string handleCommand(const vector<string>& args) {
             return encodeBulkString(args[1]);
         }
     }
+    if(cmd == "ECHO"){
+        if(n>1){
+            return encodeBulkString(args[1]);
+        }
+    }
 
     return "-ERR unknown command\r\n";
 }
