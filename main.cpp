@@ -31,10 +31,15 @@ string encodeBulkString(const string& s) {
 
 string handleCommand(const vector<string>& args) {
     string cmd = toUpper(args[0]);
+    int n = args.size();
 
     if (cmd == "PING") {
-        // TODO: Return "+PONG\r\n" for no args
-        // TODO: Return bulk string for PING <message>
+        if(n==1){
+            return "+PONG\r\n";
+        }
+        if(n==2){
+            return encodeBulkString(args[1]);
+        }
     }
 
     return "-ERR unknown command\r\n";
