@@ -50,23 +50,30 @@ string handleCommand(const vector<string>& args) {
     int n = args.size();
 
     if (cmd == "PING") {
+        
         if(n==1){
             return "+PONG\r\n";
         }
         if(n==2){
             return encodeBulkString(args[1]);
+        }else{
+            return ee("ERR wrong number of arguments for '"+args[0] +  "' command");
         }
     }
     if(cmd == "ECHO"){
-        if(n>1){
+        if(n==2){
             return encodeBulkString(args[1]);
+        }else{
+            return ee("ERR wrong number of arguments for '"+args[0] +  "' command");
         }
     }
     if(cmd == "COMMAND"){
-        if(n > 1){
+        if(n == 2){
             if(toUpper(args[1]) == "DOCS"){
                 return es("OK");
             }
+        }else{
+            return ee("ERR wrong number of arguments for '"+args[0] +  "' command");
         }
     }
 
